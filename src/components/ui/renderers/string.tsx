@@ -80,6 +80,7 @@ function StringPreview(props: { value: string; isStrTemplate: boolean }) {
                                             color: "transparent",
                                             "user-select": "text",
                                             "white-space": "pre",
+                                            "letter-spacing": "0.7ch"
                                         }}
                                     >
                                         {leadingWhitespace}
