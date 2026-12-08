@@ -3,6 +3,7 @@
 import { type SearchParams, useSearchParams } from "@solidjs/router";
 import { createResource, createSignal, onCleanup, onMount, Show } from "solid-js";
 import Navbar from "~/components/layout/navbar";
+import SavedEditsToast from "~/components/layout/saved-edits-toast";
 import Editor from "~/components/ui/editor";
 import { mergeNodes, updateNodeValue } from "~/components/ui/node-updater";
 import type { node_OnEditHandler } from "~/components/ui/renderers/types";
@@ -92,7 +93,7 @@ export default function App() {
         const saved = await getSavedTranslation(deps.translatingTo, deps.selectedFile);
         if (saved) {
             result.nodes = mergeNodes(result.nodes, saved);
-            console.log("Loaded saved edits");
+            showSavedEditsToast();
         }
 
         return result;
@@ -107,6 +108,14 @@ export default function App() {
             value: [],
         } as ObjectNode;
     });
+
+    const [savedToastVisible, setSavedToastVisible] = createSignal(false);
+    let toastTimeoutRef: number | undefined;
+    function showSavedEditsToast() {
+        clearTimeout(toastTimeoutRef);
+        setSavedToastVisible(true);
+        toastTimeoutRef = window.setTimeout(() => setSavedToastVisible(false), 6_000);
+    }
 
     let saveTimeoutRef: number | null = null;
     function saveToLocalStorage(data: ObjectNode | undefined, noDelay = false) {
@@ -194,6 +203,13 @@ export default function App() {
                     setTranslatingTo={setTranslatingTo}
                 />
             </Show>
+
+            <SavedEditsToast
+                visible={savedToastVisible()}
+                translatingTo={translatingTo()}
+                selectedFile={selectedFile()}
+                onDismiss={() => setSavedToastVisible(false)}
+            />
 
             {/* Errors */}
             <Show when={localesList.error}>

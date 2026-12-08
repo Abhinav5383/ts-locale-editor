@@ -1,0 +1,53 @@
+dialog.saves-dialog {
+    max-width: min(calc(100% - 3rem), 42rem);
+    border-radius: 0.5rem;
+    padding: 1.75rem;
+}
+
+.saves-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    span {
+        font-size: 1.1em;
+    }
+
+    button {
+        outline: none;
+        background-color: var(--gh-bg-primary);
+        color: var(--gh-text-primary);
+        border: 1px solid var(--gh-border);
+        padding: 0.35rem 1rem;
+        min-height: 1.6rem;
+        border-radius: 0.3rem;
+        font-weight: 600;
+        font-size: 1em;
+        cursor: pointer;
+        transition:
+            background-color 0.2s,
+            color 0.2s;
+
+        &:where(:hover, :focus-visible) {
+            background-color: var(--gh-text-primary);
+            color: var(--gh-bg-primary);
+        }
+    }
+
+    .row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.7rem;
+        color: var(--gh-text-primary);
+
+        button {
+            flex-shrink: 0;
+        }
+    }
+
+    hr {
+        width: stretch;
+        border: none;
+        border-top: 1px solid var(--gh-border);
+    }
+}

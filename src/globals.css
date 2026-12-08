@@ -18,6 +18,10 @@
 
     --indent-size: 3ch;
     --gh-border-hover: #444c56;
+
+    --fg-destructive: #f43f5e;
+    --bg-destructive: #f43f5e;
+
     color-scheme: dark;
 }
 
@@ -39,6 +43,9 @@
     --gh-token-comment: #57606a;
     --gh-token-bracket: #24292f;
     --gh-token-parameter: #953800;
+
+    --fg-destructive: #e11d48;
+    --bg-destructive: #e11d48;
 
     color-scheme: light;
 }

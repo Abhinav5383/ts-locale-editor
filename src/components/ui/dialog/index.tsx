@@ -4,6 +4,7 @@ import "./styles.css";
 interface DialogProps {
     open: boolean;
     onOpenChange: Setter<boolean>;
+    class?: string;
     children: JSX.Element;
 }
 
@@ -26,7 +27,7 @@ export default function Dialog(props: DialogProps) {
     });
 
     return (
-        <dialog ref={setDialogRef} closedby="any" onClose={handleClose}>
+        <dialog ref={setDialogRef} class={props.class} closedby="any" onClose={handleClose}>
             {props.children}
         </dialog>
     );

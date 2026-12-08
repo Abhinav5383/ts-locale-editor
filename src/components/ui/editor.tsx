@@ -1,14 +1,13 @@
 import { createSignal, For, Match, onCleanup, onMount, type Setter, Switch } from "solid-js";
+import SavesDialog from "~/components/layout/saves-dialog";
 import { NodeRenderer } from "~/components/ui/renderers/node";
 import { flattenLocaleEntries, IterationItemType } from "~/components/ui/utils";
 import { AssembleTranslation } from "~/lib/assembler";
 import { type Dir, flattenDirs } from "~/lib/gh_api";
-import { deleteAllSaves, deleteSavedTranslation } from "~/lib/local-store";
 import type { PrefsObj } from "~/lib/preferences";
 import type { ObjectNode } from "~/lib/types";
 import ThreeDotsVerticalIcon from "../icons/dots-vertical";
 import { ExternalLinkIcon } from "../icons/external-link";
-import Dialog from "./dialog";
 import "./editor.css";
 import { mergeNodes } from "./node-updater";
 import type { node_OnEditHandler } from "./renderers/types";
@@ -301,101 +300,61 @@ function ActionsBar(props: ExportActionsProps) {
     });
 
     return (
-        <div class={`bottom-bar ${bottomBarVisible() ? "visible" : "hidden"}`}>
-            <div class="contents">
-                <div class="checkbox-wrapper">
-                    <input
-                        type="checkbox"
-                        id="hide-translated-toggle"
-                        checked={props.hideTranslated}
-                        onChange={(e) => props.setHideTranslated(e.currentTarget.checked)}
-                    />
-                    <label for="hide-translated-toggle">Hide Translated</label>
-                </div>
+        <>
+            <div class={`bottom-bar ${bottomBarVisible() ? "visible" : "hidden"}`}>
+                <div class="contents">
+                    <div class="checkbox-wrapper">
+                        <input
+                            type="checkbox"
+                            id="hide-translated-toggle"
+                            checked={props.hideTranslated}
+                            onChange={(e) => props.setHideTranslated(e.currentTarget.checked)}
+                        />
+                        <label for="hide-translated-toggle">Hide Translated</label>
+                    </div>
 
-                <div class="actions">
-                    <a
-                        href={`https://github.com/${props.preferences.repo}/${props.preferences.localesDir}/${props.translatingFrom}/${props.selectedFile}`}
-                        target="_blank"
-                        title="Goto reference file on github"
-                        class="external-link"
-                        rel="noopener"
-                    >
-                        <span>
-                            {props.translatingFrom}/{props.selectedFile} <ExternalLinkIcon />
-                        </span>
-                    </a>
-                    <button type="button" onClick={handleCopy}>
-                        Copy
-                    </button>
+                    <div class="actions">
+                        <a
+                            href={`https://github.com/${props.preferences.repo}/${props.preferences.localesDir}/${props.translatingFrom}/${props.selectedFile}`}
+                            target="_blank"
+                            title="Goto reference file on github"
+                            class="external-link"
+                            rel="noopener"
+                        >
+                            <span>
+                                {props.translatingFrom}/{props.selectedFile} <ExternalLinkIcon />
+                            </span>
+                        </a>
+                        <button type="button" onClick={handleCopy}>
+                            Copy
+                        </button>
 
-                    <button type="button" onClick={handleDownload}>
-                        Download
-                    </button>
+                        <button type="button" onClick={handleDownload}>
+                            Download
+                        </button>
 
-                    <button class="icon-btn" type="button" onClick={() => setDialogOpen(true)} title="More Options">
-                        <ThreeDotsVerticalIcon />
-                    </button>
-                    <Dialog open={dialogOpen()} onOpenChange={setDialogOpen}>
-                        <div class="dialog-content">
-                            <div class="row">
-                                <button
-                                    type="button"
-                                    onclick={() => {
-                                        deleteSavedTranslation(props.translatingTo, props.selectedFile)
-                                            .then(() => {
-                                                setDialogOpen(false);
-                                                alert("Saved translation deleted successfully.");
-                                            })
-                                            .catch(() => {
-                                                alert("Failed to delete saved translation. See console for details.");
-                                            });
-                                    }}
-                                >
-                                    Delete
-                                </button>{" "}
-                                <span>
-                                    saved translation of currently selected file (<strong>{props.selectedFile}</strong>
-                                    ).
-                                </span>
-                            </div>
-
-                            <div class="row">
-                                <button
-                                    type="button"
-                                    onclick={() => {
-                                        deleteAllSaves()
-                                            .then(() => {
-                                                setDialogOpen(false);
-                                                alert("Deleted all saved translations successfully.");
-                                                window.location.reload();
-                                            })
-                                            .catch(() => {
-                                                alert(
-                                                    "Failed to delete translations. See browser console for details.",
-                                                );
-                                            });
-                                    }}
-                                >
-                                    Delete
-                                </button>{" "}
-                                <span>
-                                    <strong>all</strong> saved translations. Use with caution!
-                                </span>
-                            </div>
-
-                            <hr />
-
-                            <div class="row">
-                                <button type="button" onclick={() => console.log(assembledNodes())}>
-                                    Log
-                                </button>{" "}
-                                <span>Assembled translation code to console.</span>
-                            </div>
-                        </div>
-                    </Dialog>
+                        <button class="icon-btn" type="button" onClick={() => setDialogOpen(true)} title="More Options">
+                            <ThreeDotsVerticalIcon />
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+
+            <SavesDialog
+                open={dialogOpen()}
+                onOpenChange={setDialogOpen}
+                translatingTo={props.translatingTo}
+                selectedFile={props.selectedFile}
+            >
+                <hr />
+
+                <div class="row">
+                    <button type="button" onClick={() => console.log(assembledNodes())}>
+                        Log
+                    </button>{" "}
+                    <span>Assembled translation code to console.</span>
+                </div>
+            </SavesDialog>
+        </>
     );
 }

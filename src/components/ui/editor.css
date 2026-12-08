@@ -427,35 +427,6 @@
         align-content: center;
         justify-content: center;
     }
-
-    dialog {
-        border-radius: 0.5rem;
-        padding: 2rem;
-    }
-
-    .dialog-content {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-
-        span {
-            font-size: 1.1em;
-        }
-
-        button {
-            min-height: 1.9rem;
-        }
-
-        .row {
-            color: var(--gh-text-primary);
-        }
-
-        hr {
-            width: stretch;
-            border: none;
-            border-top: 1px solid var(--gh-border);
-        }
-    }
 }
 
 @media (max-width: 48rem) {
